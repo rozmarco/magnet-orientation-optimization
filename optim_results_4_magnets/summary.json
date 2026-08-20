@@ -1,0 +1,136 @@
+{
+  "timestamp_utc": "2026-08-14T17:26:12.302921+00:00",
+  "sensor_position": [
+    1.5,
+    2.0,
+    0.0
+  ],
+  "config": {
+    "magnet_shape": "cylinder",
+    "cyl_diameter_mm": 5.0,
+    "cyl_height_mm": 4.5,
+    "cube_dims_mm": [
+      5.0,
+      5.0,
+      5.0
+    ],
+    "br_mt": 1195.0,
+    "n_magnets_per_layer": 4,
+    "c_nominal_mm": 10.0,
+    "equal_r": true,
+    "max_displacement_mm": 5.0,
+    "max_rotation_deg": 45.0,
+    "theta_range_deg": [
+      0.0,
+      180.0
+    ],
+    "phi_range_deg": [
+      0.0,
+      360.0
+    ],
+    "include_within_layer_confusion": false,
+    "de_popsize": 8,
+    "de_maxiter": 60,
+    "de_seed": 0,
+    "polish_with_nelder_mead": true
+  },
+  "R_used": 14.941552797483935,
+  "worst_case_separation_deg": 15.72968175964538,
+  "worst_case_pair": {
+    "top_generator": "az270+az0:combo+",
+    "bottom_generator": "az180:combo-",
+    "raw_angle_deg": 15.72968175964538
+  },
+  "top_layer": {
+    "positions_mm": {
+      "az0": [
+        9.0,
+        0.0,
+        12.767145334803704
+      ],
+      "az90": [
+        5.51091059616309e-16,
+        9.0,
+        13.114877048604
+      ],
+      "az180": [
+        -9.0,
+        1.102182119232618e-15,
+        10.44030650891055
+      ],
+      "az270": [
+        -1.6532731788489267e-15,
+        -9.0,
+        10.0
+      ]
+    },
+    "orientation_deg": {
+      "az0": {
+        "theta": 43.686237228080714,
+        "phi": 175.72354199428344
+      },
+      "az90": {
+        "theta": 156.55799988142735,
+        "phi": 317.79480797709994
+      },
+      "az180": {
+        "theta": 124.49546636701277,
+        "phi": 154.61338131165041
+      },
+      "az270": {
+        "theta": 9.501465412102334,
+        "phi": 181.69439293983703
+      }
+    }
+  },
+  "bottom_layer": {
+    "positions_mm": {
+      "az0": [
+        9.0,
+        0.0,
+        -12.767145334803704
+      ],
+      "az90": [
+        5.51091059616309e-16,
+        9.0,
+        -13.114877048604
+      ],
+      "az180": [
+        -9.0,
+        1.102182119232618e-15,
+        -10.44030650891055
+      ],
+      "az270": [
+        -1.6532731788489267e-15,
+        -9.0,
+        -10.0
+      ]
+    },
+    "orientation_deg": {
+      "az0": {
+        "theta": 163.5284494724724,
+        "phi": 250.29223615346746
+      },
+      "az90": {
+        "theta": 28.500474607000584,
+        "phi": 46.405420551077725
+      },
+      "az180": {
+        "theta": 120.61630949573055,
+        "phi": 132.2213984757451
+      },
+      "az270": {
+        "theta": 136.14987151482967,
+        "phi": 155.2458012776509
+      }
+    }
+  },
+  "optimizer": {
+    "de_fun": -10.398021066522517,
+    "de_nit": 60,
+    "de_nfev": 7808,
+    "nm_fun": -15.72968175964538,
+    "nm_nit": 1000,
+    "used_nelder_mead_result": true
+  }
+}

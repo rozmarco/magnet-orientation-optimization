@@ -1,0 +1,231 @@
+{
+  "timestamp_utc": "2026-08-14T18:58:44.900701+00:00",
+  "runtime_seconds": 23.10024642944336,
+  "sensor_position_mm": [
+    12.0,
+    0.0,
+    0.0
+  ],
+  "geometry": {
+    "magnet_shape": "cylinder",
+    "cylinder_diameter_mm": 5.0,
+    "cylinder_height_mm": 4.5,
+    "Br_mT": 1195.0,
+    "n_magnets_per_layer": 6,
+    "ring_radius_mm": 9.0,
+    "nominal_half_layer_spacing_mm": 10.0,
+    "target_sensor_distance_mm": 23.259406699226016,
+    "top_positions_mm": {
+      "az0": [
+        9.0,
+        0.0,
+        23.065125189341593
+      ],
+      "az60": [
+        4.500000000000001,
+        7.794228634059947,
+        20.591260281974005
+      ],
+      "az120": [
+        -4.499999999999998,
+        7.794228634059948,
+        14.422205101855962
+      ],
+      "az180": [
+        -9.0,
+        1.102182119232618e-15,
+        10.000000000000005
+      ],
+      "az240": [
+        -4.5000000000000036,
+        -7.794228634059945,
+        14.422205101855956
+      ],
+      "az300": [
+        4.499999999999994,
+        -7.794228634059952,
+        20.591260281974
+      ]
+    },
+    "bottom_positions_mm": {
+      "az0": [
+        9.0,
+        0.0,
+        -23.065125189341593
+      ],
+      "az60": [
+        4.500000000000001,
+        7.794228634059947,
+        -20.591260281974005
+      ],
+      "az120": [
+        -4.499999999999998,
+        7.794228634059948,
+        -14.422205101855962
+      ],
+      "az180": [
+        -9.0,
+        1.102182119232618e-15,
+        -10.000000000000005
+      ],
+      "az240": [
+        -4.5000000000000036,
+        -7.794228634059945,
+        -14.422205101855956
+      ],
+      "az300": [
+        4.499999999999994,
+        -7.794228634059952,
+        -20.591260281974
+      ]
+    }
+  },
+  "perturbation_model": {
+    "max_radial_displacement_mm": 5.0,
+    "max_z_displacement_mm": 3.0,
+    "max_rotation_deg": 45.0,
+    "include_combined": false,
+    "include_adjacent_pairs": true
+  },
+  "objective": {
+    "primary": "worst_case_top_vs_bottom_sign_symmetrized_angle",
+    "within_layer_bonus": false,
+    "within_layer_weight": 0.05,
+    "note": "Top-vs-bottom is the core design requirement. Within-layer distinguishability is secondary."
+  },
+  "baseline_fast": {
+    "tb_angle_deg": 1.9392816938796322,
+    "tb_euclidean_mT": 0.11012357580213687,
+    "within_angle_deg": 0.0
+  },
+  "optimized_fast": {
+    "seed": 0,
+    "tb_angle_deg": 2.997057793759849,
+    "tb_euclidean_mT": 0.3048711011243232,
+    "within_angle_deg": 0.0,
+    "tt_angle_deg": 0.0,
+    "bb_angle_deg": 0.0,
+    "tb_pair": [
+      "az300:z+",
+      "az180:rot_theta-",
+      2.997057793760092,
+      0.3048711011243232
+    ],
+    "orient_top": {
+      "az0": [
+        96.80708767337472,
+        97.56960586147561
+      ],
+      "az60": [
+        146.21831202276354,
+        248.17403041610356
+      ],
+      "az120": [
+        144.60593386167292,
+        263.59021655508286
+      ],
+      "az180": [
+        117.57432779744397,
+        226.64248722124663
+      ],
+      "az240": [
+        10.405963340288736,
+        26.156478643494097
+      ],
+      "az300": [
+        60.096672939296305,
+        117.85085947800776
+      ]
+    },
+    "orient_bottom": {
+      "az0": [
+        27.90208144253699,
+        16.975729332235176
+      ],
+      "az60": [
+        128.8171374768016,
+        172.26440413135796
+      ],
+      "az120": [
+        76.45635890171576,
+        61.10387655736935
+      ],
+      "az180": [
+        87.18589146059695,
+        154.49965708717062
+      ],
+      "az240": [
+        109.35612762010848,
+        207.1638579355542
+      ],
+      "az300": [
+        18.98242097456037,
+        234.13593625702353
+      ]
+    }
+  },
+  "optimized_exact": {
+    "tb_angle_deg": 2.9247050005059614,
+    "tb_euclidean_mT": 0.00030630885885415916,
+    "tb_pair": [
+      "az300:z+",
+      "az180:rot_theta-",
+      2.9247050005059614,
+      0.00030630885885415916
+    ],
+    "tt_angle_deg": 0.0,
+    "bb_angle_deg": 0.0,
+    "within_angle_deg": 0.0
+  },
+  "improvement_fast": {
+    "absolute_tb_angle_deg": 1.0577760998802166,
+    "percent_tb_angle": 54.544737013635256
+  },
+  "seed_results": [
+    {
+      "seed": 0,
+      "tb_angle_deg": 2.997057793759849,
+      "tb_euclidean_mT": 0.3048711011243232,
+      "within_angle_deg": 0.0,
+      "de_nfev": 8784,
+      "de_nit": 60,
+      "x": [
+        96.80708767337472,
+        97.56960586147561,
+        146.21831202276354,
+        248.17403041610356,
+        144.60593386167292,
+        263.59021655508286,
+        117.57432779744397,
+        226.64248722124663,
+        10.405963340288736,
+        26.156478643494097,
+        60.096672939296305,
+        117.85085947800776,
+        27.90208144253699,
+        16.975729332235176,
+        128.8171374768016,
+        172.26440413135796,
+        76.45635890171576,
+        61.10387655736935,
+        87.18589146059695,
+        154.49965708717062,
+        109.35612762010848,
+        207.1638579355542,
+        18.98242097456037,
+        234.13593625702353
+      ]
+    }
+  ],
+  "files": {
+    "summary": "optim_results_fast/summary.json",
+    "optimized_orientations": "optim_results_fast/optimized_orientations.csv",
+    "baseline_orientations": "optim_results_fast/baseline_orientations.csv",
+    "generators_fast": "optim_results_fast/generators_fast.csv",
+    "generators_exact": "optim_results_fast/generators_exact.csv",
+    "pairwise_top_bottom": "optim_results_fast/pairwise_top_bottom.csv",
+    "pairwise_all": "optim_results_fast/pairwise_all.csv",
+    "symmetry": "optim_results_fast/symmetry_theta_sweep.csv",
+    "convergence": "optim_results_fast/de_convergence.csv"
+  }
+}

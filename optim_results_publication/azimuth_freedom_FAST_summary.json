@@ -1,0 +1,174 @@
+{
+  "noise_nT": 100.0,
+  "min_gap_deg": 40.0,
+  "max_gap_deg": 80.0,
+  "grid_step_deg": 1.0,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "results": [
+    {
+      "case": "fixed_0deg",
+      "azimuth_freedom_deg": 0.0,
+      "seed": 0,
+      "tb_separation_nT": 75.86633015195764,
+      "tb_SNR_100nT": 0.7586633015195765,
+      "tb_angle_deg": 9.167391999549313,
+      "worst_pair": [
+        "m00:rot_theta-",
+        "m04:rot_phi+",
+        7.586633015195765e-05
+      ],
+      "runtime_s": 137.06370972597506,
+      "nfev": 38136
+    },
+    {
+      "case": "fixed_0deg",
+      "azimuth_freedom_deg": 0.0,
+      "seed": 1,
+      "tb_separation_nT": 66.74220367306124,
+      "tb_SNR_100nT": 0.6674220367306124,
+      "tb_angle_deg": 21.33261000283425,
+      "worst_pair": [
+        "m03:z-",
+        "m02:radial",
+        6.674220367306124e-05
+      ],
+      "runtime_s": 133.86636884699692,
+      "nfev": 37951
+    },
+    {
+      "case": "fixed_0deg",
+      "azimuth_freedom_deg": 0.0,
+      "seed": 2,
+      "tb_separation_nT": 70.50901739103314,
+      "tb_SNR_100nT": 0.7050901739103315,
+      "tb_angle_deg": 18.07255990502998,
+      "worst_pair": [
+        "m02:radial",
+        "m01:z+",
+        7.050901739103314e-05
+      ],
+      "runtime_s": 133.30895572100417,
+      "nfev": 39209
+    },
+    {
+      "case": "azimuth_pm5deg",
+      "azimuth_freedom_deg": 5.0,
+      "seed": 0,
+      "tb_separation_nT": 69.79689007832572,
+      "tb_SNR_100nT": 0.6979689007832572,
+      "tb_angle_deg": 4.226665470202248,
+      "worst_pair": [
+        "m04:rot_phi-",
+        "m03:rot_phi-",
+        6.979689007832572e-05
+      ],
+      "runtime_s": 172.6952214569901,
+      "nfev": 51028
+    },
+    {
+      "case": "azimuth_pm5deg",
+      "azimuth_freedom_deg": 5.0,
+      "seed": 1,
+      "tb_separation_nT": 69.56150951225511,
+      "tb_SNR_100nT": 0.6956150951225512,
+      "tb_angle_deg": 15.05665600359594,
+      "worst_pair": [
+        "m01:z-",
+        "m05:z-",
+        6.956150951225511e-05
+      ],
+      "runtime_s": 167.26034582097782,
+      "nfev": 51567
+    },
+    {
+      "case": "azimuth_pm5deg",
+      "azimuth_freedom_deg": 5.0,
+      "seed": 2,
+      "tb_separation_nT": 70.20555435470278,
+      "tb_SNR_100nT": 0.7020555435470279,
+      "tb_angle_deg": 62.98916593034833,
+      "worst_pair": [
+        "m04:z+",
+        "m01:z-",
+        7.020555435470279e-05
+      ],
+      "runtime_s": 163.7546375959937,
+      "nfev": 50293
+    },
+    {
+      "case": "azimuth_pm10deg",
+      "azimuth_freedom_deg": 10.0,
+      "seed": 0,
+      "tb_separation_nT": 84.24221655372166,
+      "tb_SNR_100nT": 0.8424221655372167,
+      "tb_angle_deg": 17.128276024780984,
+      "worst_pair": [
+        "m02:rot_phi-",
+        "m05:rot_phi+",
+        8.424221655372166e-05
+      ],
+      "runtime_s": 163.12042631098302,
+      "nfev": 50636
+    },
+    {
+      "case": "azimuth_pm10deg",
+      "azimuth_freedom_deg": 10.0,
+      "seed": 1,
+      "tb_separation_nT": 67.02227018903216,
+      "tb_SNR_100nT": 0.6702227018903216,
+      "tb_angle_deg": 24.542652843630062,
+      "worst_pair": [
+        "m05:z+",
+        "m05:radial",
+        6.702227018903215e-05
+      ],
+      "runtime_s": 169.70800178102218,
+      "nfev": 50636
+    },
+    {
+      "case": "azimuth_pm10deg",
+      "azimuth_freedom_deg": 10.0,
+      "seed": 2,
+      "tb_separation_nT": 69.36426268959246,
+      "tb_SNR_100nT": 0.6936426268959246,
+      "tb_angle_deg": 23.96543993541635,
+      "worst_pair": [
+        "m00:radial",
+        "m00:radial",
+        6.936426268959246e-05
+      ],
+      "runtime_s": 175.84693570798845,
+      "nfev": 50391
+    }
+  ],
+  "summary": [
+    {
+      "case": "fixed_0deg",
+      "azimuth_freedom_deg": 0.0,
+      "best_seed": 0,
+      "worst_case_separation_nT": 75.86633015195764,
+      "SNR_at_100nT": 0.7586633015195765,
+      "worst_case_angle_deg": 9.167391999549313
+    },
+    {
+      "case": "azimuth_pm5deg",
+      "azimuth_freedom_deg": 5.0,
+      "best_seed": 2,
+      "worst_case_separation_nT": 70.20555435470278,
+      "SNR_at_100nT": 0.7020555435470279,
+      "worst_case_angle_deg": 62.98916593034833
+    },
+    {
+      "case": "azimuth_pm10deg",
+      "azimuth_freedom_deg": 10.0,
+      "best_seed": 0,
+      "worst_case_separation_nT": 84.24221655372166,
+      "SNR_at_100nT": 0.8424221655372167,
+      "worst_case_angle_deg": 17.128276024780984
+    }
+  ]
+}

@@ -42,9 +42,29 @@ Maximize the worst-case (most confusable) angular separation, at a fixed
 tri-axis sensor, between every top-layer perturbation-response vector and
 every bottom-layer perturbation-response vector.
 
+Outputs (NEW)
+-------------
+run() now saves everything needed to plot afterward, into an output
+directory (default: ./optim_results):
+  - summary.json       : orientations, worst-case separation/pair, config,
+                          magnet positions, run metadata (JSON, plot-agnostic)
+  - generators.csv      : one row per perturbation-response vector (top AND
+                          bottom layers), with its dB=(x,y,z) components,
+                          magnitude, and angle-from-+z -- the natural table
+                          for scatter/quiver/histogram plotting
+  - pairwise_angles.csv : one row per (top generator, bottom generator)
+                          pair with the angular separation used by the
+                          objective -- handy for a confusion-matrix/heatmap
+                          plot, and for re-finding the worst-case pair
+
 Run:
     python optimal_dipole_angle_magpylib.py
 """
+
+import csv
+import json
+import os
+from datetime import datetime, timezone
 
 import numpy as np
 import magpylib as magpy
@@ -55,7 +75,7 @@ from scipy.optimize import differential_evolution, minimize
 # ============================================================
 
 # --- Sensor location (mm, must lie in the z=0 sensing plane) ---
-X_S, Y_S = 1.5, 2.0
+X_S, Y_S = 12, 0
 
 # --- Magnet shape: 'cylinder' or 'cube' ---
 MAGNET_SHAPE = "cylinder"
@@ -72,7 +92,7 @@ CUBE_A, CUBE_B, CUBE_C = 5.0, 5.0, 5.0
 BR_MT = 1195.0
 
 # --- Magnet layer geometry ---
-N_MAGNETS_PER_LAYER = 1             # ring magnet count PER LAYER
+N_MAGNETS_PER_LAYER = 4             # ring magnet count PER LAYER
 RING_RADIUS_MM = 9.0                # PLACEHOLDER -- set to your real embedding radius (mm)
 RADII_TOP = [RING_RADIUS_MM] * N_MAGNETS_PER_LAYER
 RADII_BOT = [RING_RADIUS_MM] * N_MAGNETS_PER_LAYER
@@ -80,7 +100,7 @@ C_NOMINAL = 10.0                    # nominal |z| depth of each layer (mm) -- PL
 
 # --- Equal-r (constant sensor distance) placement ---
 EQUAL_R = True
-TARGET_R = None                     # None => auto (largest R that keeps every c_i real)
+TARGET_R = 31                     # None => auto (largest R that keeps every c_i real)
 
 # --- Contact perturbation model ---
 # Under contact, a magnet is assumed to be pushed IN THE X-Y PLANE, toward
@@ -116,6 +136,9 @@ DE_POPSIZE = 8
 DE_MAXITER = 60
 DE_SEED = 0
 POLISH_WITH_NELDER_MEAD = True
+
+# --- Output ---
+OUTPUT_DIR = "optim_results"        # where summary.json / generators.csv / pairwise_angles.csv go
 
 # ============================================================
 # CORE MODEL -- shouldn't need to edit below this line
@@ -335,9 +358,130 @@ def make_objective(top_layer, bot_layer, s0):
     return objective, labels_top, labels_bot
 
 
+# ============================================================
+# OUTPUT / SAVING -- new
+# ============================================================
+
+
+def _json_default(o):
+    """json.dump default= hook so numpy scalars/arrays serialize cleanly."""
+    if isinstance(o, np.ndarray):
+        return o.tolist()
+    if isinstance(o, (np.floating, np.integer)):
+        return o.item()
+    raise TypeError(f"Object of type {type(o)} is not JSON serializable")
+
+
+def save_generators_csv(path, layer_name, layer, orient, gens):
+    """One row per perturbation-response vector: which magnet/pair+mode it
+    came from, its position(s), the dB vector components, magnitude, and
+    angle off +z -- everything needed for a scatter/quiver/histogram plot."""
+    rows = []
+    for key, vec in gens.items():
+        label_part, mode = key.rsplit(":", 1)
+        is_pair = "+" in label_part
+        vec = np.asarray(vec, dtype=float)
+        mag = float(np.linalg.norm(vec))
+        theta_from_z = float(angle_deg(vec, np.array([0.0, 0.0, 1.0]))) if mag > 0 else float("nan")
+        rows.append({
+            "layer": layer_name,
+            "generator": key,
+            "labels": label_part,
+            "is_pair": is_pair,
+            "mode": mode,
+            "dBx": vec[0], "dBy": vec[1], "dBz": vec[2],
+            "magnitude": mag,
+            "angle_from_z_deg": theta_from_z,
+        })
+
+    file_exists = os.path.exists(path)
+    with open(path, "a", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        if not file_exists:
+            writer.writeheader()
+        writer.writerows(rows)
+
+
+def save_pairwise_angles_csv(path, top_gens, bot_gens):
+    """One row per (top generator, bottom generator) pair: the raw and
+    sign-symmetrized angular separation used by the objective. Sort by
+    separation ascending to eyeball the worst offenders, or pivot into a
+    heatmap of top-label x bottom-label."""
+    rows = []
+    for ka, ga in top_gens.items():
+        for kb, gb in bot_gens.items():
+            a = angle_deg(ga, gb)
+            sep = min(a, 180.0 - a)
+            rows.append({
+                "top_generator": ka,
+                "bottom_generator": kb,
+                "raw_angle_deg": a,
+                "sign_symmetrized_separation_deg": sep,
+            })
+    with open(path, "w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def save_results(output_dir, *, s0, config, top_layer, bot_layer, orient_top, orient_bot,
+                  top_gens, bot_gens, worst_case_deg, worst_pair, R_used,
+                  de_result, nm_result):
+    os.makedirs(output_dir, exist_ok=True)
+
+    summary = {
+        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "sensor_position": list(s0),
+        "config": config,
+        "R_used": R_used,
+        "worst_case_separation_deg": worst_case_deg,
+        "worst_case_pair": {
+            "top_generator": worst_pair[0],
+            "bottom_generator": worst_pair[1],
+            "raw_angle_deg": worst_pair[2],
+        } if worst_pair is not None else None,
+        "top_layer": {
+            "positions_mm": {lbl: pos.tolist() for lbl, pos in top_layer.items()},
+            "orientation_deg": {lbl: {"theta": th, "phi": ph} for lbl, (th, ph) in orient_top.items()},
+        },
+        "bottom_layer": {
+            "positions_mm": {lbl: pos.tolist() for lbl, pos in bot_layer.items()},
+            "orientation_deg": {lbl: {"theta": th, "phi": ph} for lbl, (th, ph) in orient_bot.items()},
+        },
+        "optimizer": {
+            "de_fun": float(de_result.fun),
+            "de_nit": int(de_result.nit),
+            "de_nfev": int(de_result.nfev),
+            "nm_fun": float(nm_result.fun) if nm_result is not None else None,
+            "nm_nit": int(nm_result.nit) if nm_result is not None else None,
+            "used_nelder_mead_result": bool(nm_result is not None and nm_result.fun <= de_result.fun),
+        },
+    }
+
+    summary_path = os.path.join(output_dir, "summary.json")
+    with open(summary_path, "w") as f:
+        json.dump(summary, f, indent=2, default=_json_default)
+
+    generators_path = os.path.join(output_dir, "generators.csv")
+    if os.path.exists(generators_path):
+        os.remove(generators_path)  # start fresh each run rather than appending across runs
+    save_generators_csv(generators_path, "top", top_layer, orient_top, top_gens)
+    save_generators_csv(generators_path, "bottom", bot_layer, orient_bot, bot_gens)
+
+    pairwise_path = os.path.join(output_dir, "pairwise_angles.csv")
+    save_pairwise_angles_csv(pairwise_path, top_gens, bot_gens)
+
+    return {
+        "summary_json": summary_path,
+        "generators_csv": generators_path,
+        "pairwise_angles_csv": pairwise_path,
+    }
+
+
 def run(radii_top=RADII_TOP, radii_bot=RADII_BOT, n=N_MAGNETS_PER_LAYER,
         c_nominal=C_NOMINAL, xs=X_S, ys=Y_S, equal_r=EQUAL_R, target_r=TARGET_R,
-        theta_range_deg=THETA_RANGE_DEG, phi_range_deg=PHI_RANGE_DEG, verbose=True):
+        theta_range_deg=THETA_RANGE_DEG, phi_range_deg=PHI_RANGE_DEG,
+        output_dir=OUTPUT_DIR, verbose=True):
 
     s0 = (xs, ys, 0.0)
 
@@ -356,6 +500,7 @@ def run(radii_top=RADII_TOP, radii_bot=RADII_BOT, n=N_MAGNETS_PER_LAYER,
     )
     best_x = de_result.x
 
+    nm_result = None
     if POLISH_WITH_NELDER_MEAD:
         nm_result = minimize(objective, best_x, method="Nelder-Mead", bounds=bounds,
                               options={"xatol": 1e-3, "fatol": 1e-4, "maxiter": 1000})
@@ -366,6 +511,30 @@ def run(radii_top=RADII_TOP, radii_bot=RADII_BOT, n=N_MAGNETS_PER_LAYER,
     top_gens = build_generators(top_layer, orient_top, s0)
     bot_gens = build_generators(bot_layer, orient_bot, s0)
     worst_case_deg, worst_pair = worst_case_separation(top_gens, bot_gens)
+
+    config = {
+        "magnet_shape": MAGNET_SHAPE,
+        "cyl_diameter_mm": CYL_DIAMETER, "cyl_height_mm": CYL_HEIGHT,
+        "cube_dims_mm": [CUBE_A, CUBE_B, CUBE_C],
+        "br_mt": BR_MT,
+        "n_magnets_per_layer": n,
+        "c_nominal_mm": c_nominal,
+        "equal_r": equal_r,
+        "max_displacement_mm": MAX_DISPLACEMENT_MM,
+        "max_rotation_deg": MAX_ROTATION_DEG,
+        "theta_range_deg": list(theta_range_deg),
+        "phi_range_deg": list(phi_range_deg),
+        "include_within_layer_confusion": INCLUDE_WITHIN_LAYER_CONFUSION,
+        "de_popsize": DE_POPSIZE, "de_maxiter": DE_MAXITER, "de_seed": DE_SEED,
+        "polish_with_nelder_mead": POLISH_WITH_NELDER_MEAD,
+    }
+
+    saved_paths = save_results(
+        output_dir, s0=s0, config=config, top_layer=top_layer, bot_layer=bot_layer,
+        orient_top=orient_top, orient_bot=orient_bot, top_gens=top_gens, bot_gens=bot_gens,
+        worst_case_deg=worst_case_deg, worst_pair=worst_pair, R_used=R_used,
+        de_result=de_result, nm_result=nm_result,
+    )
 
     if verbose:
         print(f"Sensor:            {s0}")
@@ -387,6 +556,10 @@ def run(radii_top=RADII_TOP, radii_bot=RADII_BOT, n=N_MAGNETS_PER_LAYER,
         print()
         print(f"Worst-case separation: {worst_case_deg:.3f} deg")
         print(f"Most confusable generator pair: {worst_pair}")
+        print()
+        print("Saved:")
+        for k, p in saved_paths.items():
+            print(f"  {k}: {p}")
 
     return {
         "orient_top": orient_top,
@@ -396,6 +569,7 @@ def run(radii_top=RADII_TOP, radii_bot=RADII_BOT, n=N_MAGNETS_PER_LAYER,
         "R_used": R_used,
         "top_layer": top_layer,
         "bot_layer": bot_layer,
+        "saved_paths": saved_paths,
     }
 
 

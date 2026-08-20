@@ -1,0 +1,82 @@
+{
+  "timestamp_utc": "2026-08-14T17:40:48.982112+00:00",
+  "sensor_position": [
+    1.5,
+    2.0,
+    0.0
+  ],
+  "config": {
+    "magnet_shape": "cylinder",
+    "cyl_diameter_mm": 5.0,
+    "cyl_height_mm": 4.5,
+    "cube_dims_mm": [
+      5.0,
+      5.0,
+      5.0
+    ],
+    "br_mt": 1195.0,
+    "n_magnets_per_layer": 1,
+    "c_nominal_mm": 10.0,
+    "equal_r": true,
+    "max_displacement_mm": 5.0,
+    "max_rotation_deg": 45.0,
+    "theta_range_deg": [
+      0.0,
+      180.0
+    ],
+    "phi_range_deg": [
+      0.0,
+      360.0
+    ],
+    "include_within_layer_confusion": false,
+    "de_popsize": 8,
+    "de_maxiter": 60,
+    "de_seed": 0,
+    "polish_with_nelder_mead": true
+  },
+  "R_used": 12.658988901172163,
+  "worst_case_separation_deg": 53.73946971693773,
+  "worst_case_pair": {
+    "top_generator": "az0:combo-",
+    "bottom_generator": "az0:combo-",
+    "raw_angle_deg": 53.73946971693773
+  },
+  "top_layer": {
+    "positions_mm": {
+      "az0": [
+        9.0,
+        0.0,
+        10.000000000000002
+      ]
+    },
+    "orientation_deg": {
+      "az0": {
+        "theta": 90.2880162752343,
+        "phi": 244.41813876015456
+      }
+    }
+  },
+  "bottom_layer": {
+    "positions_mm": {
+      "az0": [
+        9.0,
+        0.0,
+        -10.000000000000002
+      ]
+    },
+    "orientation_deg": {
+      "az0": {
+        "theta": 90.36730927423527,
+        "phi": 64.51189405065534
+      }
+    }
+  },
+  "optimizer": {
+    "de_fun": -53.61940412293862,
+    "de_nit": 60,
+    "de_nfev": 1952,
+    "nm_fun": -53.73946971693773,
+    "nm_nit": 81,
+    "used_nelder_mead_result": true
+  }
+}

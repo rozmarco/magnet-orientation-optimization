@@ -1,0 +1,42 @@
+[
+  {
+    "n_magnets_per_layer": 4,
+    "config": "all_axial (+z/+z)",
+    "worst_case_separation_deg": 3.6986163561234378,
+    "worst_pair_top_generator": "az180:combo+",
+    "worst_pair_bottom_generator": "az270:combo-",
+    "R_used_mm": 14.941552797483935
+  },
+  {
+    "n_magnets_per_layer": 4,
+    "config": "all_axial_opposed (+z/-z)",
+    "worst_case_separation_deg": 3.698616356123266,
+    "worst_pair_top_generator": "az180:combo+",
+    "worst_pair_bottom_generator": "az270:combo-",
+    "R_used_mm": 14.941552797483935
+  },
+  {
+    "n_magnets_per_layer": 4,
+    "config": "all_radial_outward",
+    "worst_case_separation_deg": 3.255228179513245,
+    "worst_pair_top_generator": "az270+az0:combo+",
+    "worst_pair_bottom_generator": "az270:translate",
+    "R_used_mm": 14.941552797483935
+  },
+  {
+    "n_magnets_per_layer": 4,
+    "config": "top_axial_bot_radial",
+    "worst_case_separation_deg": 6.812434186690376,
+    "worst_pair_top_generator": "az270:rot+",
+    "worst_pair_bottom_generator": "az270+az0:translate",
+    "R_used_mm": 14.941552797483935
+  },
+  {
+    "n_magnets_per_layer": 4,
+    "config": "optimized (co-designed, from optim_results/)",
+    "worst_case_separation_deg": 15.72968175964538,
+    "worst_pair_top_generator": "az270+az0:combo+",
+    "worst_pair_bottom_generator": "az180:combo-",
+    "R_used_mm": 14.941552797483935
+  }
+]

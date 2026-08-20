@@ -1,0 +1,143 @@
+{
+  "objective": "worst-case ordinary 3-D field-vector separation",
+  "noise_nT": 100.0,
+  "combined_events": false,
+  "adjacent_pairs": false,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "reference_results": [
+    {
+      "design": "all_+Z",
+      "type": "reference",
+      "seed": "",
+      "tb_separation_nT": 7.007281158209218,
+      "tb_SNR_100nT": 0.07007281158209219,
+      "tb_angle_deg": 1.6825840379417933,
+      "within_separation_nT": 25.463130601125005,
+      "worst_pair": [
+        "az60:rot_phi-",
+        "az300:rot_phi-",
+        7.007281158209218e-06
+      ]
+    },
+    {
+      "design": "+Z_top_-Z_bottom",
+      "type": "reference",
+      "seed": "",
+      "tb_separation_nT": 20.450078073157297,
+      "tb_SNR_100nT": 0.204500780731573,
+      "tb_angle_deg": 7.5901985989073415,
+      "within_separation_nT": 25.463130601125005,
+      "worst_pair": [
+        "az0:radial",
+        "az0:radial",
+        2.0450078073157296e-05
+      ]
+    }
+  ],
+  "optimized_results": [
+    {
+      "seed": 0,
+      "objective_mT": -6.800732059712245e-05,
+      "tb_separation_nT": 68.00732059712244,
+      "tb_SNR_100nT": 0.6800732059712246,
+      "tb_angle_deg": 17.21254377461897,
+      "within_separation_nT": 30.004676192905023,
+      "worst_pair": [
+        "az300:z+",
+        "az120:z-",
+        6.800732059712245e-05
+      ],
+      "runtime_s": 117.81454702900373,
+      "nfev": 37100,
+      "success": false,
+      "message": "Maximum number of iterations has been exceeded."
+    },
+    {
+      "seed": 1,
+      "objective_mT": -5.7553554465644455e-05,
+      "tb_separation_nT": 57.55355446564445,
+      "tb_SNR_100nT": 0.5755355446564446,
+      "tb_angle_deg": 36.73757349755625,
+      "within_separation_nT": 26.906133433786213,
+      "worst_pair": [
+        "az240:z+",
+        "az180:z-",
+        5.7553554465644455e-05
+      ],
+      "runtime_s": 123.67218139299075,
+      "nfev": 37322,
+      "success": false,
+      "message": "Maximum number of iterations has been exceeded."
+    },
+    {
+      "seed": 2,
+      "objective_mT": -7.382233015733181e-05,
+      "tb_separation_nT": 73.8223301573318,
+      "tb_SNR_100nT": 0.7382233015733182,
+      "tb_angle_deg": 9.777104783145363,
+      "within_separation_nT": 19.713563178238385,
+      "worst_pair": [
+        "az180:radial",
+        "az0:rot_phi+",
+        7.382233015733181e-05
+      ],
+      "runtime_s": 128.60592854899005,
+      "nfev": 38617,
+      "success": false,
+      "message": "Maximum number of iterations has been exceeded."
+    },
+    {
+      "seed": 3,
+      "objective_mT": -6.635008166914549e-05,
+      "tb_separation_nT": 66.35008166914548,
+      "tb_SNR_100nT": 0.6635008166914549,
+      "tb_angle_deg": 46.41084210028578,
+      "within_separation_nT": 23.63136081773531,
+      "worst_pair": [
+        "az60:z+",
+        "az240:z+",
+        6.635008166914549e-05
+      ],
+      "runtime_s": 124.88183332100743,
+      "nfev": 38395,
+      "success": false,
+      "message": "Maximum number of iterations has been exceeded."
+    },
+    {
+      "seed": 4,
+      "objective_mT": -6.519530861344092e-05,
+      "tb_separation_nT": 65.19530861344091,
+      "tb_SNR_100nT": 0.6519530861344092,
+      "tb_angle_deg": 7.4366781860036,
+      "within_separation_nT": 19.616801091670833,
+      "worst_pair": [
+        "az60:radial",
+        "az120:radial",
+        6.519530861344092e-05
+      ],
+      "runtime_s": 122.5282023169857,
+      "nfev": 38025,
+      "success": false,
+      "message": "Maximum number of iterations has been exceeded."
+    }
+  ],
+  "best_seed": 2,
+  "best_metrics": {
+    "tb_euclidean_mT": 7.382233015733181e-05,
+    "tb_euclidean_nT": 73.8223301573318,
+    "tb_snr_100nT": 0.7382233015733182,
+    "tb_angle_deg": 9.777104783145363,
+    "within_euclidean_nT": 19.713563178238385,
+    "worst_pair": [
+      "az180:radial",
+      "az0:rot_phi+",
+      7.382233015733181e-05
+    ]
+  }
+}
