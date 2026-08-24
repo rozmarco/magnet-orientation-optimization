@@ -1,0 +1,132 @@
+{
+  "timestamp_utc": "2026-08-24T15:51:40.254242+00:00",
+  "geometry": {
+    "sensor_mm": [
+      12.0,
+      0.0,
+      0.0
+    ],
+    "magnet_radius_mm": 18.5,
+    "z_top_mm": 25.0,
+    "z_bottom_mm": -25.0,
+    "n_per_layer": 4,
+    "azimuths_deg": [
+      45.0,
+      135.0,
+      225.0,
+      315.0
+    ],
+    "cylinder_id_mm": 25.4,
+    "cylinder_od_mm": 48.0,
+    "cylinder_height_mm": 50.0
+  },
+  "magnet": {
+    "shape": "cylinder",
+    "diameter_mm": 8,
+    "height_mm": 7,
+    "Br_mT": 1195.0
+  },
+  "codebook": {
+    "alpha": 0.5,
+    "theoretical_minimum_separation_deg": 53.13010235415598
+  },
+  "perturbations": {
+    "max_displacement_mm": 5.0,
+    "max_rotation_deg": 45.0,
+    "modes": [
+      "translate",
+      "rot+",
+      "rot-",
+      "combo+",
+      "combo-"
+    ]
+  },
+  "detectability": {
+    "sensor_noise_nT": 100.0,
+    "required_SNR": 10.0,
+    "minimum_response_nT": 1000.0
+  },
+  "objective": {
+    "final_value": 2.3254932661246595,
+    "mean_direction_loss": 0.8321099136613206,
+    "worst_direction_loss": 1.387093469737287,
+    "mean_magnitude_penalty": 0.10628988272605192
+  },
+  "results": {
+    "mean_direction_error_deg": 74.88989222951885,
+    "rms_direction_error_deg": 80.73265997349975,
+    "max_direction_error_deg": 124.83841227635583,
+    "p95_direction_error_deg": 124.83808111602357,
+    "minimum_response_nT": 406.941788408988,
+    "median_response_nT": 844.0622097538757,
+    "minimum_SNR": 4.06941788408988,
+    "minimum_pairwise_mean_response_separation_deg": 13.242778546900507
+  },
+  "orientations": {
+    "0": {
+      "layer": "top",
+      "azimuth_deg": 45.0,
+      "theta_deg": 158.42453132843082,
+      "phi_deg": 290.29725541788207
+    },
+    "1": {
+      "layer": "top",
+      "azimuth_deg": 135.0,
+      "theta_deg": 35.83143338280236,
+      "phi_deg": 138.36923178221826
+    },
+    "2": {
+      "layer": "top",
+      "azimuth_deg": 225.0,
+      "theta_deg": 133.73527247658092,
+      "phi_deg": 43.51981466958891
+    },
+    "3": {
+      "layer": "top",
+      "azimuth_deg": 315.0,
+      "theta_deg": 157.4616495604679,
+      "phi_deg": 98.86510249646926
+    },
+    "4": {
+      "layer": "bottom",
+      "azimuth_deg": 45.0,
+      "theta_deg": 4.303441438390732,
+      "phi_deg": 120.34315249740388
+    },
+    "5": {
+      "layer": "bottom",
+      "azimuth_deg": 135.0,
+      "theta_deg": 57.74771584544378,
+      "phi_deg": 341.3775467297801
+    },
+    "6": {
+      "layer": "bottom",
+      "azimuth_deg": 225.0,
+      "theta_deg": 46.593159910979224,
+      "phi_deg": 58.487436950132015
+    },
+    "7": {
+      "layer": "bottom",
+      "azimuth_deg": 315.0,
+      "theta_deg": 41.975876407880875,
+      "phi_deg": 63.59750445953763
+    }
+  },
+  "optimizer": {
+    "de_fun": 2.4790910555394534,
+    "de_nit": 60,
+    "de_nfev": 7808,
+    "success": false,
+    "message": "Maximum number of iterations has been exceeded."
+  },
+  "baseline": {
+    "objective": 2.83914731299346,
+    "mean_direction_error_deg": 90.0,
+    "max_direction_error_deg": 160.10177789796552
+  },
+  "local_polish": {
+    "fun": 2.3254932661246595,
+    "nit": 1500,
+    "nfev": 2066
+  }
+}

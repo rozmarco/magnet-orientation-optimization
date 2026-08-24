@@ -156,8 +156,8 @@ CYLINDER_HEIGHT_MM = 50.0
 
 MAGNET_SHAPE = "cylinder"
 
-MAGNET_DIAMETER_MM = 5.0
-MAGNET_HEIGHT_MM = 4.5
+MAGNET_DIAMETER_MM = 8
+MAGNET_HEIGHT_MM = 7
 
 BR_MT = 1195.0
 
@@ -166,7 +166,7 @@ BR_MT = 1195.0
 # Exact magnet arrangement
 # -------------------------
 
-N_MAGNETS_PER_LAYER = 6
+N_MAGNETS_PER_LAYER = 4
 
 MAGNET_RADIUS_MM = 18.5
 
@@ -174,8 +174,8 @@ Z_TOP_MM = +25.0
 Z_BOTTOM_MM = -25.0
 
 AZIMUTHS_DEG = np.arange(
-    0.0,
-    360.0,
+    0.0 +(360.0 / N_MAGNETS_PER_LAYER)/2,
+    360.0+(360.0 / N_MAGNETS_PER_LAYER)/2,
     360.0 / N_MAGNETS_PER_LAYER,
 )
 
